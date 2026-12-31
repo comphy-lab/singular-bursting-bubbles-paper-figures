@@ -11,8 +11,8 @@ Units: lengths in bubble radii R, speeds in (sigma/(rho R))^(1/2), times in (rho
 | Basilisk C, driver in Bursting-Bubble or under a tag of the hybrid repository | yes, but not bit by bit: the scripts name Basilisk v2026-01-13, but which copy was installed is not recorded, nor which version of the header `params.h` each run had |
 | Basilisk C, driver known by its sha256 only | not from here: the file is kept with the raw output of the run and is in no repository |
 | Basilisk C, carried on at level 12 or 13 | not from here: the program of the continued part is known by its sha256 and is in no repository |
-| Hybrid jets and jets with changed surface tension | the Basilisk C part yes; the finite-element part needs two private libraries, named in `pins.lock` |
-| Jets without gas | needs one of these libraries |
+| Hybrid jets and jets with changed surface tension | the Basilisk C part yes; the finite-element part with the hybrid repository and the public library singular-jets-gravity, named in `pins.lock` |
+| Jets without gas | with the same library |
 
 All raw output is outside this repository.
 

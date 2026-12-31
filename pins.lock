@@ -68,13 +68,13 @@ status = "public, GPL-3.0"
 repository = "https://github.com/comphy-lab/singular-jets-gravity"
 commit = "1b273dc990952be0a32e7f67853bec6374c73cb3"
 needed_by = "all finite-element runs"
-status = "private"
+status = "public, GPL-3.0"
 
 [singular-geometry-collapse]
 repository = "https://github.com/comphy-lab/singular-geometry-collapse"
 commit = "397d2143cea519e210474cf976b3227147efaf3c"
-needed_by = "finite-element runs that start from a Basilisk C state"
-status = "private"
+needed_by = "finite-element runs that start from a Basilisk C state; one function, now in fem/nodeshift.py of the hybrid repository"
+status = "public, GPL-3.0; this commit is not published (main was 9311b14 on 31 December 2026)"
 
 [basilisk]
 version = "v2026-05-21"
