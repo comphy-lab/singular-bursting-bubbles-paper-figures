@@ -1,4 +1,5 @@
 # Free surface at equal r_j with (1) and without (0) surface tension after the cut, Oh 0.030. z_b: height of the jet base. Lengths in bubble radii R, speeds in (sigma/(rho R))^(1/2), times in (rho R^3/sigma)^(1/2).
+# Neck cut at 5e-4, but at 1.5e-4 for sigma_over_sigma0 = 0 at r_j_target 0.02 and 0.03.
 sigma_over_sigma0,r_j_target,r_j,z_b,tau,piece,r,z
 1,0.001,0.001000901,-1.5742770,1.20243e-05,1,0,-1.5725514
 1,0.001,0.001000901,-1.5742770,1.20243e-05,1,8.329745e-06,-1.5725517

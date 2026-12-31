@@ -34,7 +34,16 @@ Needed: [uv](https://docs.astral.sh/uv/) (installs the locked Python packages), 
 | `fig17-acoustic-fits` | 17, fits to the acoustic experiments |
 | `table1-cone-angle` | Table 1 |
 
-Each holds `plot.py` (or `table.py`), `data/` and a README. `shared/` has the data that several figures use, `common/` the code, `manuscript/` the figures and the table to compare with.
+Each holds `plot.py` (or `table.py`), `data/` where it has data of its own, and a README with the runs behind it. `shared/` has the data that several figures use, `common/` the code, `manuscript/` the figures and the table to compare with.
+
+## From the runs to the figures
+
+- `records.csv`: the run behind every drawn curve, with code, version, cut and cells, and whether this is recorded, inferred or not recorded.
+- `pins.lock`: the version of every solver and dependency. `make check` compares it with the repositories: a mismatch is an error in the table, a source that cannot be reached is listed apart.
+- `runs/`: the recipes and the parameters of the runs.
+- `reduction/`: the scripts from the output of a run to the plotted data, and a list of those that are missing.
+
+A reader can draw every figure. To repeat the runs is possible in part. Those with Basilisk C alone can be repeated where the driver is in a repository, though not bit by bit, since the release of Basilisk is not recorded. The finite-element part of the hybrid jets and all jets without gas need private libraries. Some runs cannot be repeated from what is recorded. `runs/README.md` says which.
 
 Units: lengths in bubble radii R, speeds in (sigma/(rho R))^(1/2), times in (rho R^3/sigma)^(1/2). tau is the time from closure of the neck, or from the cut where a file says so. Oh is the Ohnesorge number, r_j the radius of the jet base, v_j the mean speed through it, We_j = v_j^2 r_j, Re_j = v_j r_j/Oh, Q_j = pi r_j^2 v_j, beta the semiangle of the cone, r_m the r_j at which We_j is largest.
 
@@ -50,7 +59,7 @@ Then add the run to `records.csv`, draw the figure again and copy it to `manuscr
 
 ## Known differences from the manuscript
 
-`make compare` lists them. The lines and symbols have the same coordinates. The equals sign is a little wider in current versions of the `newtx` fonts than in the figures of the manuscript, which moves some words by up to 0.6 mm. Fig. 2 is put together from separate frames, so that its edges and shading differ at the level of a pixel.
+`make compare` lists them. The lines and symbols have the same coordinates. The equals sign is a little wider in current versions of the `newtx` fonts than in the figures of the manuscript, which moves some words by up to 0.6 mm. Fig. 2 is put together from separate frames, so that its edges and shading differ at the level of a pixel. In Fig. 12 the jet with 10 cells and the cut r_m/2 has more rows than in the manuscript.
 
 ## Licences
 
