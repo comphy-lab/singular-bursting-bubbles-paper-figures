@@ -12,15 +12,13 @@ from shared import ticks    # noqa: E402
 
 W, H, LEFT, FOOT = 54., 54., 12.5, 9.
 RIGHT = style.WIDTH * 25.4 - W - 2.4
-DISTANCE = abs(ac.H * 1e-6 - 20e-6) / 20e-6
 U = ac.V * ac.MU / ac.SIGMA
 BLUE = "#0072B2"
 
 
 def fitted(a, r):
     """V_j mu/sigma of the law with exponent a and its own prefactor."""
-    law = lambda s: ac.OH_C ** (-2 * (a - 1) / a) * s ** ((a - 1) / a)
-    return np.exp(np.mean(np.log(U / law(DISTANCE)))) * law(r)
+    return ac.prefactor(a) * ac.inertial(a, r) * ac.MU / ac.SIGMA
 
 
 fig = style.figure(FOOT + H + 5)
@@ -28,10 +26,11 @@ a, b = (style.axes_mm(fig, s, FOOT, W, H) for s in (LEFT, RIGHT))
 r = np.geomspace(3.6e-3, .7, 50)
 side = ac.H > ac.H_C
 for some, face in ((~side, BLUE), (side, "white")):
-    a.plot(DISTANCE[some], U[some], ls="None", marker="o", ms=3.2, mfc=face, mec=BLUE, mew=.7, zorder=4)
+    a.plot(ac.R_H[some], U[some], ls="None", marker="o", ms=3.2, mfc=face, mec=BLUE, mew=.7, zorder=4)
 for alpha, ls, ink, shape in ((ac.ALPHA, "-", style.INK, "o"), (2 / 3, ":", style.GREY, "s")):
     a.plot(r, fitted(alpha, r), ls=ls, color=ink, lw=style.LW_THEORY, zorder=3)
-    b.plot(DISTANCE, U / fitted(alpha, DISTANCE), ls="None", marker=shape, ms=3, mfc=ink if ls == "-" else "white", mec=ink, mew=.6, zorder=4 if ls == "-" else 3)
+    print(f"alpha {alpha:.3f}: C_M = {ac.prefactor(alpha):.3f}, rms of ln V_j {np.std(np.log(U / fitted(alpha, ac.R_H))):.3f}")
+    b.plot(ac.R_H, U / fitted(alpha, ac.R_H), ls="None", marker=shape, ms=3, mfc=ink if ls == "-" else "white", mec=ink, mew=.6, zorder=4 if ls == "-" else 3)
 a.text(.115, 1.5, r"$\alpha=0.654$", ha="left", va="center")
 a.plot([.068, .102], [1.5] * 2, "-", color=style.INK, lw=style.LW_THEORY)
 a.text(.115, 1.2, r"$\alpha=2/3$", ha="left", va="center")

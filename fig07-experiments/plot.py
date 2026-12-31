@@ -9,11 +9,7 @@ sys.path.insert(0, str(HERE.parent / "common"))
 import acoustic as ac    # noqa: E402
 import style    # noqa: E402
 
-PREFACTOR, FREQUENCY = 4.6, 100e3                    # of the inertial law; of the driving, Hz
-
-
-def inertial(h):
-    return PREFACTOR * ac.SIGMA / ac.MU * ac.OH_C ** (-2 * (ac.ALPHA - 1) / ac.ALPHA) * (np.abs(h - ac.H_C) / ac.H_C) ** ((ac.ALPHA - 1) / ac.ALPHA)
+C_M, FREQUENCY = 3.8, 100e3                    # fitted prefactor of the inertial law, rounded (fig17-acoustic-fits/plot.py prints it); frequency of the driving, Hz
 
 
 def capillary(h):
@@ -28,7 +24,7 @@ ax = style.axes_mm(fig, (style.WIDTH * 25.4 - 84) / 2 + 4, 9, 84, 56)
 line = np.linspace(ac.H.min(), ac.H.max(), 1000)
 ax.plot(ac.H, ac.V, "o", ms=3.2, mfc="#0072B2", mec="none", label="Cattaneo et al.")
 ax.plot(line, capillary(line), "--", color=style.GREY, lw=style.LW_THEORY, label="inertio-capillary")
-ax.plot(line, inertial(line), "-", color=style.INK, lw=style.LW_THEORY, label=r"inertial, $\alpha=0.654$")
+ax.plot(line, C_M * ac.inertial(ac.ALPHA, np.abs(line - ac.H_C) / ac.H_C), "-", color=style.INK, lw=style.LW_THEORY, label=r"inertial, $\alpha=0.654$")
 ax.set(xlabel=r"$h$ [$\upmu$m]", ylabel=r"$V_j$ [m/s]", ylim=(0, 80))
 ax.set_xticks([10, 15, 20])
 ax.legend(loc="upper left", bbox_to_anchor=(0.03, 0.96), handlelength=2.1, handletextpad=0.5, labelspacing=0.35, borderaxespad=0)
