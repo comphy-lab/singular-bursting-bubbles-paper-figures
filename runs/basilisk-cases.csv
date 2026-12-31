@@ -1,0 +1,22 @@
+# Parameters (case.params) of the runs with Basilisk C alone, by the names of records.csv. Empty: not in the file of that run.
+# The same in all of them: Bond=0, OhRatio=2e-2, MINlevel=4, init_grid_level=5, fErr=1e-3, VelErr=1e-3, KErr=1e-6, CFL=0.1, dtmax=1e-2, TOLERANCE=1e-4, tsnap=1e-2, zWall=4.0, drillAMR=1, drillMaxlevelStart=8, drillNcellsJet=5, drillTsnapStages=1, drillRemoveGasSize=3, keStopMax=1e6.
+run,Oh,MAXlevel,tmax,drillNcellsK,drillRelaxLevel,drillTsnapMinFactor,drillMaxlevelFocus,tipMetricsLog,drillHoldMaxUntilTipPinch,drillStopAtTipPinch,keStopMin,drillRemoveGasBelowSize,drillMaxlevelBelow,drillBelowBufferCells
+"Basilisk C, Oh 0.020, 20 cells, level 15",0.02,15,0.60,20,10,0.0078125,13,1,0,0,1e-9,,,
+"Basilisk C, Oh 0.020, 40 cells, level 16",0.02,16,0.60,40,10,0.00390625,14,1,0,0,1e-9,,,
+"Basilisk C, Oh 0.020, 5 cells, level 15, first run",0.02,15,0.53,5,14,0.0078125,15,1,0,0,1e-9,,-1,32
+"Basilisk C, Oh 0.020, 5 cells, level 15, second run",0.02,15,0.53,5,15,0.0078125,14,1,0,0,1e-9,,14,32
+"Basilisk C, Oh 0.025, 5 cells, level 15",0.025,15,0.53,5,14,0.0078125,15,1,1,0,1e-9,,14,32
+"Basilisk C, Oh 0.025, 5 cells, level 15, second run",0.025,15,0.53,5,14,0.0078125,14,1,1,0,1e-9,,14,32
+"Basilisk C, Oh 0.025, 5 cells, level 15, third run",0.025,15,0.53,5,14,0.0078125,15,1,1,0,1e-9,,-1,32
+"Basilisk C, Oh 0.027, 5 cells",0.027,15,0.53,5,14,0.0078125,15,1,1,0,1e-9,,14,32
+"Basilisk C, Oh 0.028, 5 cells, level 15",0.028,15,0.53,5,14,0.0078125,15,1,1,0,1e-9,,14,32
+"Basilisk C, Oh 0.030, 5 cells, level 16",0.03,16,0.60,5,10,0.00390625,16,1,0,0,1e-9,,15,32
+"Basilisk C, Oh 0.030, 5 cells, level 16, second run",0.03,16,1.5,5,10,0.00390625,14,,,,,,,
+"Basilisk C, Oh 0.030, 5 cells, level 17",0.03,17,0.60,5,10,0.001953125,15,1,0,0,1e-9,,,
+"Basilisk C, Oh 0.030, 5 cells, level 18",0.03,18,0.60,5,10,0.0009765625,16,1,0,0,1e-9,,15,32
+"Basilisk C, Oh 0.035, 10 cells, level 15",0.035,15,0.55,10,15,0.0078125,15,1,0,0,1e-9,,14,32
+"Basilisk C, Oh 0.040, 10 cells, level 15",0.04,15,0.53,10,15,0.0078125,15,1,0,0,1e-9,,14,32
+"Basilisk C, Oh 0.040, 10 cells, level 16",0.04,16,0.515,10,16,0.00390625,16,1,0,0,1e-9,40,14,32
+"Basilisk C, Oh 0.040, 10 cells, level 16, second run",0.04,16,0.53,10,15,0.00390625,15,1,0,0,1e-9,40,14,32
+"Basilisk C, Oh 0.045, 10 cells, level 15",0.045,15,0.56,10,15,0.0078125,15,1,0,0,1e-9,,14,32
+"Basilisk C, Oh 0.050, 10 cells, level 15",0.05,15,0.56,10,15,0.0078125,15,1,0,0,1e-9,,14,32
