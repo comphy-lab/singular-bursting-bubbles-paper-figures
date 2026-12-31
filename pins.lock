@@ -47,6 +47,14 @@ status = "public, GPL-3.0"
 "sha256:5741b47391859540127139011dc003d11d070b68591fad8507b026ed119ceff8" = "Oh 0.040, level 16; not in a repository"
 "sha256:3605924ed3fb7097eece0e186021fe13d97dbcf695915dc0d7dd6e72ff0c5d80" = "Oh 0.020, 20 and 40 cells; not in a repository"
 
+[driver-names]
+# Names under which these files, with other comments and the same code, are prepared for publication; not public yet. sha256 of the file as run.
+"driver-1" = "sha256:9b105c7e3e3f14bd76ffc0aea8c233813624f8cac6643e43c5a979eced5ac574"
+"driver-2" = "sha256:3605924ed3fb7097eece0e186021fe13d97dbcf695915dc0d7dd6e72ff0c5d80"
+"driver-3" = "sha256:19dfef6a28175a7f154237f4dfd5725377c1417b05f20412e34e562347d748d6"
+"driver-4" = "sha256:ea2ac72e823b633c52432d6308bb54070df222552889fb019969e8e9b4394b57"
+"driver-5" = "sha256:5741b47391859540127139011dc003d11d070b68591fad8507b026ed119ceff8"
+
 [pyoomph]
 repository = "https://github.com/comphy-lab/pyoomph"
 version = "0.2.1"
