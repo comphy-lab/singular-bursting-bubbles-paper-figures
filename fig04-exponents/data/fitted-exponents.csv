@@ -1,0 +1,18 @@
+# Exponent fitted to We_j(r_j): median, smallest and largest over all intervals of r_j <= 0.025 that span a factor of two or more. A row without values is a run still to come, drawn as a placeholder.
+method,Oh,alpha,alpha_lo,alpha_hi
+hybrid,0.020,0.6340,0.6260,0.6600
+hybrid,0.025,0.6356,0.6243,0.6527
+hybrid,0.027,0.6210,0.6010,0.6270
+hybrid,0.028,,,
+hybrid,0.030,0.6012,0.5821,0.6183
+hybrid,0.035,0.5954,0.5844,0.6111
+hybrid,0.040,0.6035,0.5933,0.6175
+hybrid,0.045,0.6190,0.6110,0.6290
+Basilisk C,0.020,0.6391,0.6346,0.6470
+Basilisk C,0.025,0.6137,0.5937,0.6346
+Basilisk C,0.027,0.5844,0.5749,0.5951
+Basilisk C,0.028,0.5824,0.5750,0.5920
+Basilisk C,0.030,0.5837,0.5710,0.6046
+Basilisk C,0.035,0.5909,0.5858,0.5978
+Basilisk C,0.040,0.6037,0.5955,0.6298
+Basilisk C,0.045,0.6232,0.6134,0.6355

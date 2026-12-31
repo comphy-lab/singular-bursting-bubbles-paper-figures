@@ -1,0 +1,16 @@
+# Frames of the figure: time from closure, measured length (r_n before closure, r_j after) and height of the corner before closure. Lengths in bubble radii R, speeds in (sigma/(rho R))^(1/2), times in (rho R^3/sigma)^(1/2).
+phase,tau_abs,length,z_corner
+before,1.01e-02,0.1345,-1.65118
+before,6.97e-03,0.1058,-1.64583
+before,5.10e-03,0.0856,-1.64224
+before,3.53e-03,0.0668,-1.63815
+before,2.60e-03,0.0548,-1.63488
+before,1.66e-03,0.0406,-1.63187
+before,8.78e-04,0.0271,-1.62888
+before,5.66e-04,0.0209,-1.62749
+after,2.95e-03,0.0446,
+after,1.62e-03,0.0295,
+after,9.97e-04,0.0214,
+after,6.06e-04,0.0155,
+after,3.72e-04,0.0111,
+after,2.16e-04,0.0079,

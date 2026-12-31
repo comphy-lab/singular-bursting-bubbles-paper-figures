@@ -1,0 +1,15 @@
+# Re_j at the maximum of We_j against the gas-to-liquid ratios of viscosity and density. Ratios 0, 0: no gas. An empty Re_m is a run still to come, drawn as a placeholder.
+mu_ratio,rho_ratio,Oh,Re_m
+0.02,0.001,0.020,15.65
+0.02,0.001,0.030,16.9
+0.02,0.001,0.040,15.7
+0,0,0.030,10.3
+0.04,0.001,0.020,
+0.04,0.001,0.030,
+0.005,0.001,0.030,
+0.01,0.001,0.030,
+0.01,0.001,0.040,
+0.02,0.00025,0.030,
+0.02,0.0005,0.030,
+0.02,0.002,0.030,
+0.02,0.004,0.030,

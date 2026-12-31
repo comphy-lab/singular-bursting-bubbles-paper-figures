@@ -1,0 +1,16 @@
+# The runs of (b) and (c): surface tension after the cut over that before it, and the file in shared/surface-tension/with-gas with r_j, v_j, tau.
+sigma_over_sigma0,file
+0,sigma-0.csv
+0.125,sigma-0.125.csv
+0.1768,sigma-0.1768.csv
+0.25,sigma-0.25.csv
+0.3536,sigma-0.3536.csv
+0.5,sigma-0.5.csv
+0.7071,sigma-0.7071.csv
+1,sigma-1.csv
+1.4142,sigma-1.414.csv
+2,sigma-2.csv
+2.8284,sigma-2.828.csv
+4,sigma-4.csv
+5.6569,sigma-5.657.csv
+8,sigma-8.csv
