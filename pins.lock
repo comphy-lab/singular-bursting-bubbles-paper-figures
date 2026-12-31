@@ -2,7 +2,7 @@
 # Which run used which entry: records.csv. tools/check.py compares this file with records.csv and with the sources it can reach.
 
 [hybrid]
-repository = "https://github.com/VatsalSy/bursting-bubble-hybrid"
+repository = "https://github.com/comphy-lab/bursting-bubble-hybrid"
 commit = "851982809ec6a94e6cdfa4b155953764ad86d1cd"
 status = "private; Basilisk C and finite-element solvers, one tag for each version that was run; sha256 of every source file in its sources.csv"
 
