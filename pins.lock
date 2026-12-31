@@ -4,7 +4,7 @@
 [hybrid]
 repository = "https://github.com/comphy-lab/bursting-bubble-hybrid"
 commit = "851982809ec6a94e6cdfa4b155953764ad86d1cd"
-status = "private; Basilisk C and finite-element solvers, one tag for each version that was run; sha256 of every source file in its sources.csv"
+status = "public; Basilisk C and finite-element solvers, one tag for each version that was run; sha256 of every source file in its sources.csv"
 
 [hybrid.tags]
 "basilisk-approach" = "4cc2892842cf05e7ccbe8579c8b7bfd101493a15"

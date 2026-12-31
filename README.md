@@ -1,6 +1,6 @@
 # Figures of the paper on singular Worthington jets
 
-Redraws Figs. 1 to 17 and Table 1 from processed data, with one command. No solver is needed. Private until the authors release it.
+Redraws Figs. 1 to 17 and Table 1 from processed data, with one command. No solver is needed.
 The manuscript is in the repository `VatsalSy/self-similar-worthington-jets-jfm`, the solvers are in [bursting-bubble-hybrid](https://github.com/comphy-lab/bursting-bubble-hybrid).
 
 ```bash

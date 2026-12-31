@@ -14,7 +14,7 @@ Units: lengths in bubble radii R, speeds in (sigma/(rho R))^(1/2), times in (rho
 | Hybrid jets and jets with changed surface tension | the Basilisk C part yes; the finite-element part needs two private libraries, named in `pins.lock` |
 | Jets without gas | needs one of these libraries |
 
-The hybrid repository is private at present. All raw output is outside this repository.
+All raw output is outside this repository.
 
 ## A. Basilisk C alone
 
