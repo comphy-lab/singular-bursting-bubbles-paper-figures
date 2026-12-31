@@ -6,11 +6,14 @@
 
 **Runs.** Lines: hybrid jets, 20 cells, recipe C of `runs/README.md`, cuts 1.55e-4, 1.83e-4, 6e-5 and 6e-5 at Oh 0.025, 0.030, 0.035 and 0.040. Symbols: Basilisk C, recipe B at the smallest r_j, recipe A beyond.
 
-**From run to data.** `reduction/jet_rows.py` (lines), `reduction/fit_exponents.py` and `reduction/fit_cone.py` (c). An exponent is the median over all intervals of r_j <= 0.025 that span a factor of two or more; the bar goes from the smallest to the largest.
+**From run to data.** `reduction/jet_rows.py` (lines), `reduction/fit_exponents.py` and `reduction/fit_cone.py` (c). An exponent is the median over all intervals of r_j <= 0.025 that span a factor of two or more; the bar goes from the smallest to the largest. The hybrid jets are fitted from r_j = 1.5e-3 r_m(Oh)/r_m(0.030) on. At Oh 0.045 the fit starts at r_j = 7.34e-3 instead, the first point of Basilisk C at this Oh; the rule would start at 9.5e-3 and give 0.615 (0.612 to 0.618) instead of 0.619 (0.611 to 0.629).
+
+For the jets at Oh 0.020, 0.027 and 0.045 every stored row is in `shared/hybrid-jets/oh*-every-row.csv`. `fit_exponents.py` thins them to at most 40 rows per decade. It returns the median and range of all seven hybrid points as drawn, to three digits.
+
+**Mesh of Basilisk C at Oh 0.020.** In the four runs behind this point of (c), "5", "20" and "40 cells" hold only until about 2e-3 before closure, when the driver counted the jet as formed while its base was still a ring of radius about 0.047, and the finest level fell from 13-15 to 11; at Oh 0.025 to 0.028 the level was held at 15, and from 0.030 on it follows the curvature.
 
 **Not recorded, missing or to come**
 
 - The code of the runs carried on at level 12 or 13: six segments at the largest r_j.
 - The script that chose the symbols of (a,b).
-- The exponents at Oh 0.020, 0.027 and 0.045 were fitted to every stored row of these jets. From the thinned rows in `shared/hybrid-jets/by-cut.csv`, `fit_exponents.py` gives 0.6389, 0.6213 and 0.6183; drawn are 0.6340, 0.6210 and 0.6190.
 - The hybrid jet at Oh 0.028 is a placeholder.

@@ -10,7 +10,7 @@ These scripts read the output of a run, which is not in this repository, except 
 | `fit_cone.py` | `table1-cone-angle/data/cone-fits.csv`, cone angles of Figs. 4, 9 and 11 | Oh 0.025: all rows equal |
 | `wall_angle.py` | `fig11-wall-flow/data/angle-basilisk.csv` | Oh 0.025: all 89 rows equal to 1e-4 degrees |
 | `dump.py` | field of one frame of Fig. 2, for `fig02-phenomenology/snapshot.py` | reader tested through `wall_angle.py`; the frames of Fig. 2 were not made again |
-| `fit_exponents.py` | exponents of Fig. 4(c), from `shared/` | hybrid at Oh 0.025, 0.030, 0.035, 0.040 and Basilisk C at 0.030 equal |
+| `fit_exponents.py` | exponents of Fig. 4(c), from `shared/` | all seven hybrid points and Basilisk C at Oh 0.030 come back as drawn |
 
 `facets.py` holds what they share: walking along the interface, jet base, corner. Interface segments come from `output_facets()` of Basilisk C, one text file per saved state.
 
@@ -23,4 +23,3 @@ These scripts read the output of a run, which is not in this repository, except 
 - streamlines of Fig. 11(a), and the angles of the hybrid jets in Fig. 11(b)
 - the interfaces of Fig. 8, which were read back from an earlier version of the figure
 - the frames of Fig. 14: their script exists, but needs the finite-element fields and is tied to them
-- the fits of Fig. 4(c) at Oh 0.020, 0.027 and 0.045 to every stored row of these jets

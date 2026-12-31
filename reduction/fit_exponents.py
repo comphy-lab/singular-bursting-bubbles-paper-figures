@@ -2,7 +2,8 @@
 
 Usage: python fit_exponents.py
 alpha = 2/(3 - s), s the slope of ln We_j over ln r_j; every interval of rows with r_j <= 0.025 that spans a factor of two or more. Printed: median, smallest, largest.
-Hybrid jets: from 1.5e-3 r_m(Oh)/r_m(0.030) on. The drawn values at Oh 0.020, 0.027 and 0.045 come from every stored row of the jet, which is not in this repository; here they come from the thinned rows.
+Hybrid jets: from 1.5e-3 r_m(Oh)/r_m(0.030) on, with at most 40 rows per decade. At Oh 0.045 from r_j = 7.34e-3 on, the first point of Basilisk C at this Oh: the rule would start at 9.5e-3 and give 0.615 (0.612 to 0.618).
+The jets at Oh 0.020, 0.027 and 0.045 are read from shared/hybrid-jets/oh*-every-row.csv.
 """
 import sys
 from pathlib import Path
@@ -15,16 +16,21 @@ import shared as sh    # noqa: E402
 
 drawn = {(r["method"], float(r["Oh"])): r for r in sh.rows(ROOT / "fig04-exponents/data/fitted-exponents.csv")}
 r_m = {oh: m[0][2] for oh, m in sh.maxima().items()}
-CUT = {.020: 1.16e-4, .027: 1.54e-4, .045: 6e-5}
+
+
+def thin(a, per_decade=40):
+    """The stored rows nearest to an even logarithmic spacing in r_j, if there are more rows than that."""
+    x = np.log10(a[:, 0])
+    if len(a) <= per_decade * (x[-1] - x[0]):
+        return a
+    return a[np.unique([abs(x - g).argmin() for g in np.arange(x[0], x[-1] + 1e-9, 1 / per_decade)])]
 
 
 def hybrid(oh):
-    if oh in CUT:
-        a = sh.columns([r for r in sh.rows(sh.SHARED / "hybrid-jets/by-cut.csv") if float(r["Oh"]) == oh and abs(float(r["cut"]) / CUT[oh] - 1) < 1e-3], "r_j", "We_j")
-        a = np.unique(a, axis=0)
-    else:
-        a = sh.hybrid_jet(oh)
-    return a[a[:, 0] >= (7.3e-3 if oh == .045 else 1.5e-3 * r_m[oh] / r_m[.030])]
+    every = oh in (.020, .027, .045)
+    a = sh.columns(sh.rows(sh.SHARED / f"hybrid-jets/oh{oh:.3f}-every-row.csv"), "r_j", "We_j") if every else sh.hybrid_jet(oh)
+    a = a[a[:, 0] >= (7.34e-3 if oh == .045 else 1.5e-3 * r_m[oh] / r_m[.030])]
+    return thin(a[a[:, 0] <= .025]) if every else a
 
 
 def show(method, oh, alpha):
