@@ -8,9 +8,9 @@ Units: lengths in bubble radii R, speeds in (sigma/(rho R))^(1/2), times in (rho
 
 | Runs | Repeat? |
 |---|---|
-| Basilisk C, driver in Bursting-Bubble or under a tag of the hybrid repository | yes, but not bit by bit: the release of Basilisk and the header `params.h` are not recorded |
+| Basilisk C, driver in Bursting-Bubble or under a tag of the hybrid repository | yes, but not bit by bit: the scripts name Basilisk v2026-01-13, but which copy was installed is not recorded, nor which version of the header `params.h` each run had |
 | Basilisk C, driver known by its sha256 only | not from here: the file is kept with the raw output of the run and is in no repository |
-| Basilisk C, carried on at level 12 or 13 | no: the code of the continued part is not recorded |
+| Basilisk C, carried on at level 12 or 13 | not from here: the program of the continued part is known by its sha256 and is in no repository |
 | Hybrid jets and jets with changed surface tension | the Basilisk C part yes; the finite-element part needs two private libraries, named in `pins.lock` |
 | Jets without gas | needs one of these libraries |
 
@@ -21,7 +21,11 @@ The hybrid repository is private at present. All raw output is outside this repo
 Driver `burstingBubble-drillResolution.c`, axisymmetric, with the parameters of `basilisk-cases.csv`. The saved states are written every `tsnap`, more often near the closure of the neck.
 
     qcc -O2 -Wall -disable-dimensions -fopenmp -I../../src-local burstingBubble-drillResolution.c -o run -lm
-    ./run case.params
+    OMP_NUM_THREADS=24 ./run case.params
+
+This is the compile line of the runs, with GCC 13.3.0. They started at t = 0 in one process with OpenMP, 24 to 96 threads, without MPI. Of the header `params.h` the last version is kept; its parameters and defaults are those of commit 9534af4 of Bursting-Bubble (`pins.lock`). Three runs were restarted once from a saved state, see `records.csv`.
+
+**Carried on at level 12 or 13.** For the late frames of Fig. 2 and the largest r_j of Fig. 4. The run starts from a saved state of a run of A, at Oh 0.025 to 0.035 at tau = 0.008. The finest level then falls by one per step to 12 or 13 and stays there (`drillRelaxLevel`). The program is the driver of the level 15 runs with other output and safety stops, and with one change in the solution: the number of sweeps that the viscous solver carries from one step to the next is at most 8. It ran with MPI on 8 processes, in jobs that went on from the last saved state.
 
 ## B. Basilisk C from a neck of 0.023 to a small jet
 

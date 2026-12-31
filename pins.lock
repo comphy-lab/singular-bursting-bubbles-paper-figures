@@ -46,6 +46,9 @@ status = "public, GPL-3.0"
 "sha256:ea2ac72e823b633c52432d6308bb54070df222552889fb019969e8e9b4394b57" = "Oh 0.025, 0.027, 0.028, 0.035, 0.040, 0.045 and 0.050, level 15; not in a repository"
 "sha256:5741b47391859540127139011dc003d11d070b68591fad8507b026ed119ceff8" = "Oh 0.040, level 16; not in a repository"
 "sha256:3605924ed3fb7097eece0e186021fe13d97dbcf695915dc0d7dd6e72ff0c5d80" = "Oh 0.020, 20 and 40 cells; not in a repository"
+# The program of the runs carried on at level 12 or 13, made from the driver sha256:ea2ac72e823b. Its header jetbase.h: sha256 e8d81a55067c0b3b590bdce249e097cbc56e10c3d4366b369c615bcf35b245d0 and 74c5ddde0045be60129fed4971c706c4afa828375d10fc7de291daa29f8a143f.
+"sha256:b6d6abba4df20f3faa225442c08e5a8b4c95eb24e00b38652a13ffbaf053b952" = "carried on at level 12 or 13, Oh 0.025, 0.030 and 0.035; not in a repository"
+"sha256:c1a6899fa138de215c711fb9a74cdc26ad01dd0abf16c06a2f29eaf74ab1c5fe" = "carried on at level 13, then 12, Oh 0.040: the same with more output; not in a repository"
 
 [driver-names]
 # Names under which these files, with other comments and the same code, are prepared for publication; not public yet. sha256 of the file as run.
@@ -78,14 +81,18 @@ version = "v2026-05-21"
 commit = "not recorded"
 compiler = "qcc with CC99='mpicc -std=gnu99', OpenMPI 4.1.6"
 flags = "-D_DEFAULT_SOURCE=1 -D_MPI=1 -O2 -disable-dimensions -Isrc-local (second stage also -Wall)"
-used_by = "the tags basilisk-first-stage-v1, basilisk-first-stage-v2 and basilisk-approach"
+used_by = "the tags basilisk-first-stage-v1, basilisk-first-stage-v2 and basilisk-approach; the runs carried on at level 12 or 13 (version recorded at Oh 0.040, inferred at 0.025, 0.030 and 0.035)"
 status = "public, GPL"
 
 [basilisk-older-runs]
 version = "not recorded"
+version_named_in_scripts = "v2026-01-13; which copy was installed is not recorded"
 commit = "not recorded"
-compiler = "qcc -O2 -Wall -disable-dimensions -fopenmp"
-used_by = "all other Basilisk C runs; their header params.h is not recorded either"
+compiler = "qcc with GCC 13.3.0"
+flags = "-O2 -Wall -disable-dimensions -fopenmp -I../../src-local"
+started = "at t = 0 in one process with OpenMP, 24 to 96 threads, no MPI; restarts in records.csv"
+params_h = "sha256:7a5b48acfcd5c2ce66c7370cde956a05508618721dd67d3c91867622dd12f1ca, the last one of these runs; same parameters and defaults as in commit 9534af4c8f3b1edaf84971ecf67c7a86ba0856bc of Bursting-Bubble (branch papers/singular-jets-r1); which version each run had is not recorded"
+used_by = "all other Basilisk C runs"
 status = "public, GPL"
 
 [python-of-the-runs]

@@ -43,7 +43,7 @@ Each holds `plot.py` (or `table.py`), `data/` where it has data of its own, and 
 - `runs/`: the recipes and the parameters of the runs.
 - `reduction/`: the scripts from the output of a run to the plotted data, and a list of those that are missing.
 
-A reader can draw every figure. To repeat the runs is possible in part. Those with Basilisk C alone can be repeated where the driver is in a repository, though not bit by bit, since the release of Basilisk is not recorded. The finite-element part of the hybrid jets and all jets without gas need private libraries. Some runs cannot be repeated from what is recorded. `runs/README.md` says which.
+A reader can draw every figure. To repeat the runs is possible in part. Those with Basilisk C alone can be repeated where the driver is in a repository, though not bit by bit, since it is not recorded which release of Basilisk was installed (the scripts name v2026-01-13). Some drivers are known by their sha256 only and are in no repository yet. The finite-element part of the hybrid jets and all jets without gas need private libraries. `runs/README.md` says which.
 
 Units: lengths in bubble radii R, speeds in (sigma/(rho R))^(1/2), times in (rho R^3/sigma)^(1/2). tau is the time from closure of the neck, or from the cut where a file says so. Oh is the Ohnesorge number, r_j the radius of the jet base, v_j the mean speed through it, We_j = v_j^2 r_j, Re_j = v_j r_j/Oh, Q_j = pi r_j^2 v_j, beta the semiangle of the cone, r_m the r_j at which We_j is largest.
 
