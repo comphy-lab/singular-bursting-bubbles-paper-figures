@@ -60,7 +60,7 @@ Then add the run to `records.csv`, draw the figure again and copy it to `manuscr
 
 ## Known differences from the manuscript
 
-`make compare` lists them. The lines and symbols have the same coordinates. The equals sign is a little wider in current versions of the `newtx` fonts than in the figures of the manuscript, which moves some words by up to 0.6 mm. Fig. 2 is put together from separate frames, so that its edges and shading differ at the level of a pixel. In Fig. 12 the jet with 10 cells and the cut r_m/2 has more rows than in the manuscript.
+`make compare` lists them. The lines and symbols have the same coordinates. The equals sign is a little wider in current versions of the `newtx` fonts than in the figures of the manuscript, which moves some words by up to 0.6 mm. Fig. 2 is put together from separate frames, so that its edges and shading differ at the level of a pixel. In Fig. 12 the jets with 10 cells and the cuts r_m/5 and r_m/2 have more rows than in the manuscript.
 
 ## Licences
 
