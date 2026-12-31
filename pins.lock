@@ -1,0 +1,96 @@
+# What the runs behind the figures were made with, and what draws the figures. "not recorded" and "inferred" mean what they say.
+# Which run used which entry: records.csv. tools/check.py compares this file with records.csv and with the sources it can reach.
+
+[hybrid]
+repository = "https://github.com/VatsalSy/bursting-bubble-hybrid"
+commit = "851982809ec6a94e6cdfa4b155953764ad86d1cd"
+status = "private; Basilisk C and finite-element solvers, one tag for each version that was run; sha256 of every source file in its sources.csv"
+
+[hybrid.tags]
+"basilisk-approach" = "4cc2892842cf05e7ccbe8579c8b7bfd101493a15"
+"basilisk-first-stage-v1" = "b4c7150532fbe476b04061c37af79109a89ab766"
+"basilisk-first-stage-v2" = "8b46371d503be80d8358b4fe2d6e83ead1484b6b"
+"basilisk-oh0.030-5cells" = "8b4d5f63b934633b8bc35874a5821e480aa70b3f"
+"gasfree-closing-v2" = "320e0d04d967aa1f631c61121e91157508e4774c"
+"gasfree-closing-v4" = "e23b26a8edac87988d8e925a9e17d83e6cda8da0"
+"gasfree-collapse" = "93c6e102d19fcdc55235454ca22433e03ac18126"
+"gasfree-tension-v1" = "366c0cfe8c639ccfe311a062df857c2fe9c2c134"
+"gasfree-tension-v2" = "b7ca5ce17c0a6cf2df20bc77d568c589b1cb62d2"
+"gasfree-tension-v3" = "1e26dffa5740ac1b5ba2f0217dc1739669ca5f15"
+"gasfree-tension-v4" = "f6e19eadf25954577627bd8c43cb719f9ac93123"
+"hybrid-25058b9" = "5290c6ec5e80e8babc9e8e3867ffaf72a06f6673"
+"hybrid-2baef1b" = "abf54d602db715f1668426b91ec961d3f7453cb9"
+"hybrid-397d214" = "1179a5a1a48c5f2c113de2a419080cfef221968e"
+"hybrid-746290b" = "98497979a6d087ea1b8679b7aa130ac2489390ab"
+"hybrid-8b70748" = "4caa5521d065e3eeeaaa85b7974f2c144cfad1f1"
+"hybrid-dd2ab10" = "7c9bb1813a5f27cdf49ec0c74e7de1f104372a15"
+"hybrid-fdf99c5" = "4cc71aa7da89628936e0440dc4dc6eb143f2de74"
+"twofluid-tension-v1" = "d2d0646b8a1fdf7bab156ca108ac8d31e5d97b82"
+"twofluid-tension-v2" = "defe32e237a5688529be8a9e16d4c4b8af822a32"
+"twofluid-tension-v3" = "b676964c2d1bac5ec349862f0c424b354aaa8162"
+"twofluid-tension-v4" = "44191b92a492e09792496594a5e9321652550e71"
+"twofluid-tension-v5" = "b50b4c316a241d2a00100e85cd3119993f11189e"
+
+[bursting-bubble]
+repository = "https://github.com/comphy-lab/Bursting-Bubble"
+file = "simulationCases/burstingBubble-drillResolution.c"
+status = "public, GPL-3.0"
+
+[bursting-bubble.commits]
+"e35ebdc3c0f8dfc60d45a96eae426b38b75f22b1" = "sha256:2ebb137102b81de6f2622489bc367c4056b728e43517f9f523fd7fb167b18daa; on the branch main"
+"606c2ac37fbe9dffa4a1798dd8fdf8dac43153bb" = "sha256:9b105c7e3e3f14bd76ffc0aea8c233813624f8cac6643e43c5a979eced5ac574; on the branch papers/singular-jets-r1"
+
+[drivers]
+# Versions of the same file that ran but are in no commit of Bursting-Bubble.
+"sha256:19dfef6a28175a7f154237f4dfd5725377c1417b05f20412e34e562347d748d6" = "Oh 0.030, 5 cells, levels 16 and 18, and Oh 0.020, 5 cells; the same code is under the tag basilisk-oh0.030-5cells of the hybrid repository"
+"sha256:ea2ac72e823b633c52432d6308bb54070df222552889fb019969e8e9b4394b57" = "Oh 0.025, 0.027, 0.028, 0.035, 0.040, 0.045 and 0.050, level 15; not in a repository"
+"sha256:5741b47391859540127139011dc003d11d070b68591fad8507b026ed119ceff8" = "Oh 0.040, level 16; not in a repository"
+"sha256:3605924ed3fb7097eece0e186021fe13d97dbcf695915dc0d7dd6e72ff0c5d80" = "Oh 0.020, 20 and 40 cells; not in a repository"
+
+[pyoomph]
+repository = "https://github.com/comphy-lab/pyoomph"
+version = "0.2.1"
+commit = "f912ac10cdbb170e58aca3a337f0aa4ed13cf1e0"
+status = "public, GPL-3.0"
+
+[singular-jets-gravity]
+repository = "https://github.com/comphy-lab/singular-jets-gravity"
+commit = "1b273dc990952be0a32e7f67853bec6374c73cb3"
+needed_by = "all finite-element runs"
+status = "private"
+
+[singular-geometry-collapse]
+repository = "https://github.com/comphy-lab/singular-geometry-collapse"
+commit = "397d2143cea519e210474cf976b3227147efaf3c"
+needed_by = "finite-element runs that start from a Basilisk C state"
+status = "private"
+
+[basilisk]
+version = "v2026-05-21"
+commit = "not recorded"
+compiler = "qcc with CC99='mpicc -std=gnu99', OpenMPI 4.1.6"
+flags = "-D_DEFAULT_SOURCE=1 -D_MPI=1 -O2 -disable-dimensions -Isrc-local (second stage also -Wall)"
+used_by = "the tags basilisk-first-stage-v1, basilisk-first-stage-v2 and basilisk-approach"
+status = "public, GPL"
+
+[basilisk-older-runs]
+version = "not recorded"
+commit = "not recorded"
+compiler = "qcc -O2 -Wall -disable-dimensions -fopenmp"
+used_by = "all other Basilisk C runs; their header params.h is not recorded either"
+status = "public, GPL"
+
+[python-of-the-runs]
+python = "3.13.14"
+numpy = "2.5.4"
+scipy = "1.18.1"
+gmsh = "4.15.2"
+pygmsh = "7.1.17"
+meshio = "5.3.5"
+shapely = "2.2.0"
+
+[python-of-the-figures]
+python = "3.13.17"
+matplotlib = "3.11.2"
+numpy = "2.6.0"
+scipy = "1.18.1"

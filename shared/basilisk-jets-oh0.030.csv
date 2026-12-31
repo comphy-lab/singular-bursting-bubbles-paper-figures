@@ -1,4 +1,4 @@
-# Three Basilisk C jets at Oh 0.030 that differ in mesh (runs a, b, c of records/records.csv), saved interfaces with at least 20 cells across r_j. Lengths in bubble radii R, speeds in (sigma/(rho R))^(1/2), times in (rho R^3/sigma)^(1/2).
+# Three Basilisk C jets at Oh 0.030 that differ in mesh (runs a, b, c of records.csv), saved interfaces with at least 20 cells across r_j. Lengths in bubble radii R, speeds in (sigma/(rho R))^(1/2), times in (rho R^3/sigma)^(1/2).
 run,r_j,We_j
 a,0.003129958,217.918
 a,0.004414961,198.294

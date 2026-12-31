@@ -1,4 +1,4 @@
-# Open symbols of (a,b): Basilisk C alone. segment: run of records/records.csv. cells_across_r_j: cells across the jet radius; level: finest refinement level there. Lengths in bubble radii R, speeds in (sigma/(rho R))^(1/2), times in (rho R^3/sigma)^(1/2).
+# Open symbols of (a,b): Basilisk C alone. segment: run of records.csv. cells_across_r_j: cells across the jet radius; level: finest refinement level there. Lengths in bubble radii R, speeds in (sigma/(rho R))^(1/2), times in (rho R^3/sigma)^(1/2).
 Oh,segment,r_j,We_j,cells_across_r_j,level
 0.025,a,0.001696,196.34,22,17
 0.025,a,0.002131,188.7,28,17
