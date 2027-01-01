@@ -11,8 +11,9 @@ SHARED = Path(__file__).resolve().parents[1] / "shared"
 PLAIN = FuncFormatter(lambda v, _: f"${v:g}$")
 NO_TENSION = "#D55E00"                               # colour of a jet without surface tension
 WALL = 2.3                                           # width of an interface behind a cone line
-SLOPE = r"$\mathrm{d}\ln We_j/\mathrm{d}\ln r_j$"
-LAW = r"$We_j\propto r_j^{(3\alpha-2)/\alpha}=r_j^{-0.29}$"
+SLOPE = r"$s=\mathrm{d}\ln We_j/\mathrm{d}\ln r_j$"
+LAW = r"$We_j\propto r_j^{(3\alpha-2)/\alpha}=r_j^{-0.30}$"
+RANGES = "0.009_0.05", "0.009_0.025", "0.02_0.05"     # of r, for the cone; the first is the one behind every prediction
 
 
 # ---- data
@@ -40,21 +41,27 @@ SHAPE = {.025: ("s", 3.3), .030: ("o", 3.6), .035: ("^", 3.8), .040: ("D", 3.0)}
 
 
 def cones():
-    """{Oh: row of cone-angles.csv, as numbers}."""
-    return {float(r["Oh"]): {k: float(v) for k, v in r.items() if v} for r in rows(SHARED / "cone-angles.csv")}
+    """{Oh: cone near the axis of the 20-cell collapse from which the hybrid jet leaves (walls/closure.csv)}; a value still to come is nan."""
+    out = {}
+    for r in rows(SHARED / "walls/closure.csv"):
+        v = {k: float(x or "nan") for k, x in r.items()}
+        out[v["Oh"]] = {**v, "beta_closure": v["beta_" + RANGES[0]], "beta_1e-4": v["beta_1e-4_" + RANGES[0]]}
+    return out
+
+
+def segments(name):
+    """Interface in walls/ as (n, 2, 2) of (z, r)."""
+    return columns(rows(SHARED / f"walls/{name}.csv"), "z1", "r1", "z2", "r2").reshape(-1, 2, 2)
 
 
 def cone_at_closure(oh):
-    """Semiangle at closure in radians, and the height of the origin of interface_near_axis() above the apex at closure."""
-    c = cones()[oh]
-    return np.radians(c["beta_closure"]), c["apex_first_jet"] - c["apex_closure"]
+    """Semiangle at closure in radians."""
+    return np.radians(cones()[oh]["beta_closure"])
 
 
 def interface_near_axis(oh):
     """Segments (z, r) of the interface in the first frame with a jet, z from the apex of the cone at closure."""
-    s = columns([r for r in rows(SHARED / "interfaces-after-closure.csv") if float(r["Oh"]) == oh], "z1", "r1", "z2", "r2").reshape(-1, 2, 2)
-    s[..., 0] += cone_at_closure(oh)[1]
-    return s
+    return segments(f"wall-near-{oh:.3f}-first-jet") - (cones()[oh]["apex_closure"], 0)
 
 
 def hybrid_jet(oh):
@@ -80,8 +87,9 @@ def basilisk_jets():
 
 
 def tension_run(folder, name):
-    """r_j, v_j, tau of a jet whose surface tension changed at the cut."""
-    return columns(rows(SHARED / "surface-tension" / folder / f"sigma-{name}.csv"), "r_j", "v_j", "tau")
+    """r_j, v_j, tau of a jet whose surface tension changed at the cut. Rows marked 0 in a column `valid` lie too close to the cut and are left out."""
+    table = rows(SHARED / "surface-tension" / folder / f"sigma-{name}.csv")
+    return columns([r for r in table if r.get("valid", "1") == "1"], "r_j", "v_j", "tau")
 
 
 # ---- numbers

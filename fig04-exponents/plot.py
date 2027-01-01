@@ -8,7 +8,6 @@ from matplotlib.ticker import FixedLocator, LogLocator, NullFormatter
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
-import placeholders as ph    # noqa: E402
 import shared as sh    # noqa: E402
 import style    # noqa: E402
 import theory    # noqa: E402
@@ -72,7 +71,7 @@ def flow(ax):
 
 def inset(ax, oh):
     """Interface of the first frame with a jet and the cone at closure."""
-    beta, _ = sh.cone_at_closure(oh)
+    beta = sh.cone_at_closure(oh)
     s = sh.interface_near_axis(oh)
     for sign in (-1, 1):
         ax.add_collection(LineCollection(np.stack([sign * s[..., 1], s[..., 0]], -1), colors=sh.pale(oh), linewidths=sh.WALL, capstyle="round"))
@@ -85,18 +84,15 @@ def inset(ax, oh):
 
 
 def exponents(ax):
-    for oh, c in CONES.items():
-        lo, hi = theory.alpha(c["beta_closure"]), theory.alpha(c["beta_1e-4"])
-        ax.plot([oh, oh], [lo, hi], "-", color=style.shade(oh_colour(oh), .22), lw=BAND, solid_capstyle="butt", zorder=1)
+    fits = [(r["method"], *(float(r[k]) for k in ("Oh", "alpha", "alpha_lo", "alpha_hi"))) for r in sh.rows(HERE / "data/fitted-exponents.csv")]
+    for oh in (oh for method, oh, *_ in fits if method == "hybrid" and oh in CONES):
+        lo, hi = theory.alpha(CONES[oh]["beta_closure"]), CONES[oh]["beta_1e-4"]
         ax.plot([oh - DASH, oh + DASH], [lo, lo], "-", color=oh_colour(oh), lw=1.5, solid_capstyle="butt", zorder=4.5)
-    table = sh.rows(HERE / "data/fitted-exponents.csv")
-    fits = [(r["method"], *(float(r[k]) for k in ("Oh", "alpha", "alpha_lo", "alpha_hi"))) for r in table if r["alpha"]]
+        if np.isfinite(hi):                                  # no band while the cone at 1e-4 is still to come
+            ax.plot([oh, oh], [lo, theory.alpha(hi)], "-", color=style.shade(oh_colour(oh), .22), lw=BAND, solid_capstyle="butt", zorder=1)
     for method, oh, *values in fits:
         if method == "hybrid":
             sh.hybrid_mark(ax, oh, *values, oh_colour(oh))
-    for oh in [float(r["Oh"]) for r in table if not r["alpha"]] if ph.SHOW else []:              # a run still to come: a placeholder
-        ax.plot(oh, .652, marker="D", ls="none", ms=4.4, mfc="white", mec=ph.GREY, mew=.8, zorder=5)
-        ax.text(oh + .0008, .652, r"\scriptsize PLACEHOLDER", ha="left", va="center", color="0.45")
     for method, oh, *values in fits:
         if method == "Basilisk C":
             sh.basilisk_mark(ax, oh, *values, oh_colour(oh), .88 / TALL * .21)
@@ -116,7 +112,7 @@ def exponents(ax):
         inset(style.axes_mm(fig, x0, y0, size, size), oh)
         centre = (x0 + size / 2 - left) / W * (HIGH_OH - LOW_OH) + LOW_OH
         end = centre + .1 * (oh - centre)
-        ax.plot([centre, end], [up(y0 - bottom - .3), up(35.2)], "-", color=oh_colour(oh), lw=.6, zorder=2)
+        ax.plot([centre, end], [up(y0 - bottom + 3.4), up(35.2)], "-", color=oh_colour(oh), lw=.6, zorder=2)
         ax.text(end, up(34.6), f"$Oh={oh:.3f}$", color=oh_colour(oh), ha="center", va="top")
 
 
@@ -132,7 +128,7 @@ def key(fig):
     y -= 3.9 * row
     k.ax.plot([.4, 6.1], [y, y], "-", color=RANGE_GREY, lw=7.5, solid_capstyle="butt")
     k.text(8, y, "singular range, (\\textit{a,b})")
-    k.line(0, y - 1.15 * row, rf"prediction, $\alpha={ALPHA:.3f}$, (\textit{{a,b}})", color=style.INK, ls="-")
+    k.line(0, y - 1.15 * row, rf"prediction, $\alpha_\mathrm{{th}}={ALPHA:.3f}$, (\textit{{a,b}})", color=style.INK, ls="-")
     k.line(0, y - 2.15 * row, r"$\alpha=2/3$, (\textit{a,b,c})", color=style.GREY, ls=":")
     k.line(0, y - 3.15 * row, r"$We_j=1$, (\textit{a,b})", color=style.GREY, ls="--")
     y -= 4.25 * row
@@ -140,8 +136,8 @@ def key(fig):
     y -= row
     k.ax.plot([3.25, 3.25], [y - .2, y + 2.2], "-", color=".82", lw=BAND, solid_capstyle="butt")
     k.ax.plot([2.3, 4.2], [y - .2] * 2, "-", color="0.25", lw=1.5, solid_capstyle="butt")
-    k.text(8, y, "prediction, measured cone")
-    k.text(0, y - 1.2 * row, "fit to data $We_j(r_j)$")
+    k.text(8, y, r"prediction $\alpha_\mathrm{th}$, measured cone")
+    k.text(0, y - 1.2 * row, r"fit $\alpha_\mathrm{fit}$ to data $We_j(r_j)$")
     sh.hybrid_mark(k.ax, 3.25, y - 2.25 * row, y - 2.25 * row - 1.7, y - 2.25 * row + 1.7, "#404040")
     k.text(8, y - 2.25 * row, "hybrid")
     sh.basilisk_mark(k.ax, 3.25, y - 3.3 * row, y - 3.3 * row - 1.7, y - 3.3 * row + 1.7, "#404040", .88)

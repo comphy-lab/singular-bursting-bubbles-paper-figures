@@ -1,67 +1,118 @@
 # Figures of the paper on singular Worthington jets
 
-Redraws Figs. 1 to 17 and Table 1 from processed data, with one command. No solver is needed.
-The manuscript is in the repository `VatsalSy/self-similar-worthington-jets-jfm`, the solvers are in [bursting-bubble-hybrid](https://github.com/comphy-lab/bursting-bubble-hybrid).
+Draws Figs. 1 to 7 and A1 to F1 and makes Tables A1, B1 and D1 from stored data, with one command. No solver is needed for that.
 
-```bash
-make figures          # all figures and Table 1, into output/ (make -j4 figures: four at a time, about 15 s)
-make figure05         # one figure
-make compare          # output/ against the figures of the manuscript, at 200 dpi
-make check            # records.csv and pins.lock; reports, never blocks
-```
+The solvers are in [bursting-bubble-hybrid](https://github.com/comphy-lab/bursting-bubble-hybrid) and [Bursting-Bubble](https://github.com/comphy-lab/Bursting-Bubble).
 
-Needed: [uv](https://docs.astral.sh/uv/) (installs the locked Python packages), TeX Live with `newtx`, first in `PATH`, Ghostscript, and for `make compare` Poppler (`pdftoppm`).
+## What you can do with it
 
-## Folders
+- **Draw every figure and table again** from the stored rows, on a laptop, in about a minute.
+- **Run the simulations yourself** with the recipe: the code, its version, and the input and command of every run. The version is exact where it is recorded; where it is probable or inferred, the table below and `records.csv` say so. **You need computing resources for this** (see below).
 
-| Folder | Figure |
+The output of our runs and their saved states are not here. You make them with the recipe.
+
+### 1. Draw the figures again
+
+    make figure04         # one figure; the names are in the table below
+    make tableA1          # one table
+    make figures          # everything, into output/; make -j2 figures takes about a minute
+    make points           # every drawn point of output/ against the figures of the paper
+    make compare          # the same as pictures, at 200 dpi, and the tables
+
+You need [uv](https://docs.astral.sh/uv/), which installs Python 3.13.17 (`uv python install 3.13.17`; the number is in `.python-version`) and the locked packages; TeX Live with `newtx`, first in `PATH` (the figures of the paper were set with TeX Live 2026); Ghostscript; and Poppler for the two comparisons.
+
+**Tested.** All 17 figures and 3 tables were drawn from a clean clone. `make points` compares every corner of every line, symbol and filled area with the figures of the paper:
+
+- Figs. 1, 4, 6, 7, A1, A2, A3, B1, C1, D1, D3, E1 and F1: no difference (0.000 pt).
+- Figs. 3, 5 and D2: only the white boxes behind labels move, by up to 0.20 pt (0.07 mm). Everything else is equal to 0.004 pt.
+- Fig. 2: of 989 706 visible points, 30 are off by more than 0.02 pt, at most 3.9 pt, all where a line is cut by a label or by the frame. The others are equal to 0.012 pt. The column `worst` also counts points outside the frame and shows 28 pt.
+- Tables A1, B1 and D1: identical.
+
+Letters can sit differently by a fraction of a point, so `make compare` reports "differs" for most figures.
+
+### 2. Run the simulations: the recipe
+
+[`runs/README.md`](runs/README.md) has the five recipes, A to E; the table below says which figure needs which. `records.csv` names the run behind every curve.
+
+What it takes:
+
+| Part | Computing |
 |---|---|
-| `fig01-schematic` | 1, schematic and nu(beta) |
-| `fig02-phenomenology` | 2, bursting at three Oh |
-| `fig03-collapse` | 3, interfaces before and after closure |
-| `fig04-exponents` | 4, We_j and Q_j, exponents |
-| `fig05-no-surface-tension` | 5, surface tension changed at the cut |
-| `fig06-regularization` | 6, maximum of We_j |
-| `fig07-experiments` | 7, comparison with experiments |
-| `fig08-two-rescalings` | 8, two rescalings |
-| `fig09-cone-fit` | 9, how the cone is measured |
-| `fig10-local-slope` | 10, local slope of We_j |
-| `fig11-wall-flow` | 11, flow at the wall |
-| `fig12-sensitivity` | 12, mesh and cut |
-| `fig13-gas-ratios` | 13, gas-to-liquid ratios |
-| `fig14-ideal-jet` | 14, jet without gas |
-| `fig15-ideal-jet-sigma` | 15, the same, surface tension changed at the cut |
-| `fig16-gas-no-gas` | 16, gas against no gas |
-| `fig17-acoustic-fits` | 17, fits to the acoustic experiments |
-| `table1-cone-angle` | Table 1 |
+| Basilisk C, collapse from t = 0 (recipes A to D) | hours to days on 24 to 96 cores for each run: a cluster or a large workstation |
+| Finite elements, jet without gas (recipe E) | no Basilisk C. About three hours on two cores for the first jet |
+| Finite elements, neck or jet with gas | one thread, 1 to 16 hours for most jets; the longest are carried on in several parts |
 
-Each holds `plot.py` (or `table.py`), `data/` where it has data of its own, and a README with the runs behind it. `shared/` has the data that several figures use, `common/` the code, `manuscript/` the figures and the table to compare with.
+**Start states.** You make them yourself, and no stored file is needed. The bubble shape at t = 0 is in the repositories of the code; a short serial run turns it into the first state; each later stage starts from a state that the stage before it stores. `records.csv` and `runs/commands.csv` of the hybrid code say which one.
 
-## From the runs to the figures
+**Do not expect equal digits.** Sums over cells and the linear solver depend on the processor, the compiler and the number of threads.
 
-- `records.csv`: the run behind every drawn curve, with code, version, cut and cells, and whether this is recorded, inferred or not recorded.
-- `pins.lock`: the version of every solver and dependency. `make check` compares it with the repositories: a mismatch is an error in the table, a source that cannot be reached is listed apart.
-- `runs/`: the recipes and the parameters of the runs.
-- `reduction/`: the scripts from the output of a run to the plotted data, and a list of those that are missing.
+### 3. From your runs to the plotted rows
 
-A reader can draw every figure. To repeat the runs is possible in part. Those with Basilisk C alone can be repeated where the driver is in a repository, though not bit by bit, since it is not recorded which release of Basilisk was installed (the scripts name v2026-01-13). Some drivers are known by their sha256 only and are in no repository yet. The finite-element part of the hybrid jets and all jets without gas also need the public library [singular-jets-gravity](https://github.com/comphy-lab/singular-jets-gravity). `runs/README.md` says which runs can be repeated.
+The scripts in [`reduction/`](reduction/README.md) read the files that the recipe writes: `collapse.txt` and the stored surfaces of a finite-element run, the saved states of a Basilisk C run.
+
+    python reduction/jet_rows.py FOLDER/collapse.txt > jet.csv      # r_j, v_j, tau of one jet
+    python reduction/tension_set.py RUNS OUT                        # all rows and surfaces of Fig. 5
+    python reduction/recompute.py RUNS                              # every jet in RUNS/NAME against the stored rows
+
+Its README lists what each script makes. A few steps were done by hand; they are listed there too.
+
+## Versions behind the plotted runs
+
+| Code | Version |
+|---|---|
+| Basilisk C, from [comphy-lab/basilisk-C](https://github.com/comphy-lab/basilisk-C) | releases v2026-07-20 (all runs of recipe A from t = 0; hybrid collapses at Oh 0.030 with 15 cells and at Oh 0.028) and v2026-05-21 (the other hybrid collapses). Runs carried on at level 12 or 13: v2026-05-21, **probable**, not proved |
+| [Bursting-Bubble](https://github.com/comphy-lab/Bursting-Bubble), drivers of recipe A | folder `papers/basilisk-drivers`, commit `9be29ea` |
+| [bursting-bubble-hybrid](https://github.com/comphy-lab/bursting-bubble-hybrid) | one tag for every version that ran, named in `records.csv`; the jets with gas and changed surface tension (Figs. 5, D3) ran with `main` at commit `5a67a08`. Gas-free jets with surface tension 0.125, 0.1768, 0.3536, 0.7071, 1.414, 2.828 and 5.657, and two that stored the surfaces of Fig. D2(a): tag `gasfree-tension-v3`, **inferred**, not recorded. Recipes, inputs and commands at commit `0dca11a` |
+| [pyoomph](https://github.com/comphy-lab/pyoomph) | 0.2.1, commit `f912ac1` |
+| [singular-jets-gravity](https://github.com/comphy-lab/singular-jets-gravity), library of the finite-element code | commit `1b273dc` |
+
+Full commit ids, the commit of every tag, sha256 of the drivers, compilers, flags and Python packages are in `pins.lock`. It also says what is recorded, what was proved by building the program again, and what is inferred.
+
+## Which command for which figure
+
+"Runs" is the recipe in `runs/README.md`; `records.csv` names the run behind every curve. "Reduction" makes the stored rows from the output of the runs; scripts in `as-run` are a record: put your folder names in them.
+
+| Figure | Draw | Runs | Reduction |
+|---|---|---|---|
+| 1 schematic | `make figure01` | none | none |
+| 2 bursting at three Oh | `make figure02` | A | `dump.py`, then `fig02-phenomenology/snapshot.py` |
+| 3 collapse of the interfaces | `make figure03` | A | `as-run/segments/facets.c`, `measure_frames.py` |
+| 4 We_j, Q_j, exponents | `make figure04` | C; symbols A, B | `jet_rows.py`, `fit_exponents.py`; symbols `jet_base.py`, `choose_symbols.py` |
+| 5 surface tension changed at the cut | `make figure05` | D | `tension_set.py` |
+| 6 maximum of We_j | `make figure06` | C; diamonds A, B | `jet_rows.py`, largest We_j; diamonds `jet_base.py` |
+| 7 experiments | `make figure07` | none | digitised points |
+| A1 how the cone is measured | `make figureA1` | C; (c) also A | `as-run/cone-and-wall`, `fit_exponents.py` |
+| A2 local slope of We_j | `make figureA2` | C | `jet_rows.py` |
+| A3 flow at the wall | `make figureA3` | C; symbols A | `as-run/cone-and-wall`, `wall_angle.py` |
+| B1 mesh and cut | `make figureB1` | C | `jet_rows.py` |
+| C1 two rescalings | `make figureC1` | A | as Fig. 3, then `rescale_interfaces.py` |
+| D1 jet without gas | `make figureD1` | E; with gas C | `jet_rows.py`, `as-run/fields` |
+| D2 the same, surface tension changed | `make figureD2` | E | `jet_rows.py`, `surface_at.py`, `thin_surface.py` |
+| D3 gas against no gas | `make figureD3` | D, E | `tension_set.py`; without gas `jet_rows.py` |
+| E1 gas-to-liquid ratios | `make figureE1` | C, E | `jet_rows.py`, largest We_j |
+| F1 fits to the experiments | `make figureF1` | none | digitised points |
+| Table A1 cone and exponents | `make tableA1` | C | as Figs. A1 and 4 |
+| Table B1 change with the cut | `make tableB1` | C | as Fig. 6 |
+| Table D1 speed of widening | `make tableD1` | E | `jet_rows.py` |
+
+**What is still open.** Fig. E1 has nine placeholders, grey and marked as such, where a run is to come. To add a value, fill it in `figE1-gas-ratios/data/re-m.csv` and draw again.
+
+## What is where
+
+- `fig*-*`, `table*-*`: `plot.py` or `table.py`, `data/`, and a README with the runs behind it.
+- `shared/`: data of several figures. `common/`: code of several figures. `manuscript/`: the figures and tables of the paper, to compare with.
+- `records.csv`: the run behind every curve: code, version, cut, mesh, and what is recorded and what is inferred.
+- `pins.lock`: the version of every solver and package, and how each is known. `make check` follows every record to its command, parameters, tag and start state in the two other repositories, and ends with an error if one link is broken.
+- `runs/`: the recipes. `reduction/`: from output to stored rows, and what was chosen by hand.
+
+The figures had other numbers until 31 December 2026:
+
+| Before | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | Table 1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Now | C1 | A1 | A2 | A3 | B1 | E1 | D1 | D2 | D3 | F1 | Table A1 |
 
 Units: lengths in bubble radii R, speeds in (sigma/(rho R))^(1/2), times in (rho R^3/sigma)^(1/2). tau is the time from closure of the neck, or from the cut where a file says so. Oh is the Ohnesorge number, r_j the radius of the jet base, v_j the mean speed through it, We_j = v_j^2 r_j, Re_j = v_j r_j/Oh, Q_j = pi r_j^2 v_j, beta the semiangle of the cone, r_m the r_j at which We_j is largest.
 
-## Placeholders
-
-Figs. 4, 12 and 13 hold a few grey, open or dashed marks where a run is still to come. `SHOW` in `common/placeholders.py` turns them all on or off. To replace one, only the data change:
-
-- Fig. 4(c): fill the empty values in `fig04-exponents/data/fitted-exponents.csv`.
-- Fig. 12: add the rows of the new jet to `fig12-sensitivity/data/we.csv` and `radius.csv`. The columns `cells` (20, 15, 10) and `r_m_over_cut` (16, 5, 2) say which curve it is.
-- Fig. 13: fill the empty `Re_m` in `fig13-gas-ratios/data/re-m.csv`.
-
-Then add the run to `records.csv`, draw the figure again and copy it to `manuscript/`.
-
-## Known differences from the manuscript
-
-`make compare` lists them. The lines and symbols have the same coordinates. The equals sign is a little wider in current versions of the `newtx` fonts than in the figures of the manuscript, which moves some words by up to 0.6 mm. Fig. 2 is put together from separate frames, so that its edges and shading differ at the level of a pixel. In Fig. 12 the jets with 10 cells and the cuts r_m/5 and r_m/2 have more rows than in the manuscript.
-
 ## Licences
 
-Code: GPL-3.0 (`LICENSE`). Data: see `LICENSE-DATA.md`.
+Code: GPL-3.0 (`LICENSE`). Our data: CC BY 4.0. The digitised points from the literature and the PDFs in `manuscript/` keep their own terms. `LICENSE-DATA.md` says which file is under which licence.

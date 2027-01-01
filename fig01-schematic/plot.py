@@ -11,19 +11,19 @@ from scipy.interpolate import CubicSpline
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
 import style as s    # noqa: E402
 import theory    # noqa: E402
-from shared import oh_colour    # noqa: E402
+from shared import cones, oh_colour    # noqa: E402
 
-OURS = oh_colour(.030)
+OURS, CONE = oh_colour(.030), cones()[.030]["beta_closure"]
 
 
 def degree(ax):
     small = np.geomspace(1e-9, .02, 60)[:-1]                      # degrees; here nu = 1/(2 ln(2/beta))
     beta = np.r_[.02, np.linspace(.1, 60, 240)]
-    ax.axvspan(30, 34, color=s.shade(OURS, .28), lw=0, zorder=0)
+    ax.axvspan(30, 41, color=s.shade(OURS, .28), lw=0, zorder=0)
     ax.plot([49.29, 49.29, 60], [0, .5, .5], ":", color=s.GREY, lw=.8, zorder=1)
     ax.plot(np.r_[0, small, beta], np.r_[0, 1 / (2 * np.log(2 / np.radians(small))), [theory.nu(b) for b in beta]], "-", color=s.INK, lw=s.LW_DATA, zorder=3)
     ax.plot(49.29, .5, "o", ms=4, mfc="white", mec=s.INK, mew=.9, zorder=5)
-    ax.plot(30.9, theory.nu(30.9), "o", ms=4, color=OURS, zorder=5)
+    ax.plot(CONE, theory.nu(CONE), "o", ms=4, color=OURS, zorder=5)
     ax.text(47, .52, "Taylor's cone", ha="right", va="center")
     ax.text(28.6, .045, "our cavities", ha="right", va="center", color=OURS)
     ax.set(xlim=(0, 60), ylim=(0, .65), xlabel=r"$\beta$ (degrees)", ylabel=r"$\nu$")

@@ -9,7 +9,7 @@ sys.path.insert(0, str(HERE.parent / "common"))
 import acoustic as ac    # noqa: E402
 import style    # noqa: E402
 
-C_M, FREQUENCY = 3.8, 100e3                    # fitted prefactor of the inertial law, rounded (fig17-acoustic-fits/plot.py prints it); frequency of the driving, Hz
+C_M, FREQUENCY = 3.76, 100e3                   # fitted prefactor of the inertial law, rounded (figF1-acoustic-fits/plot.py prints it); frequency of the driving, Hz
 
 
 def capillary(h):

@@ -1,0 +1,9 @@
+{"rn1e-2": {"run": "S", "field": 20, "kinds": ["zoom", "close"]},
+ "rn1e-4": {"run": "S", "field": 60, "kinds": ["zoom", "close"]},
+ "rj1e-4": {"run": "S", "field": 125, "kinds": ["zoom", "close"]},
+ "rj1e-3": {"run": "S", "field": 160, "kinds": ["close"]},
+ "rj5e-3": {"run": "S", "field": 177, "kinds": ["close"]},
+ "rj1e-2": {"run": "S", "field": 184, "kinds": ["zoom", "close"]},
+ "lc5e-4-rn1e-2": {"run": "C", "field": 20, "kinds": ["close"]},
+ "lc5e-4-rj5e-3": {"run": "J", "field": 67, "kinds": ["close"]},
+ "lc5e-4-rj1e-2": {"run": "J", "field": 74, "kinds": ["close"]}}

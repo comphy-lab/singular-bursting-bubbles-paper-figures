@@ -1,4 +1,4 @@
-"""Jets of acoustically driven bubbles (Figs. 7 and 17): the measured points and the inertial law, V_j = C_M (sigma/(rho h_c))^(1/2) r_h^((alpha-1)/alpha) with r_h = |h - h_c|/h_c."""
+"""Jets of acoustically driven bubbles (Figs. 7 and F1): the measured points and the inertial law, V_j = C_M (sigma/(rho h_c))^(1/2) r_h^((alpha-1)/alpha) with r_h = |h - h_c|/h_c."""
 import numpy as np
 
 from shared import SHARED, columns, rows

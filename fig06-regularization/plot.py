@@ -1,7 +1,7 @@
 """Fig. 6: (a) Re_j at the maximum of We_j and (b) the radius r_m of that maximum, against Oh; insets, We_j of the hybrid jets.
 
 (a) Dash-dotted line and band: mean and one standard deviation of Re_m over the jets with Oh 0.020 to 0.0425. (b) Dashed: mean of r_m from 0.020 to 0.025.
-Solid: ell_mu = (Re_m Oh/K)^(alpha/(2 alpha - 1)), alpha = 0.607, K fitted in ln r_m to the jets with 0.027 to 0.0425; band: Re_m one standard deviation up and down.
+Solid: ell_mu = (Re_m Oh/K)^(alpha/(2 alpha - 1)), alpha = 0.606, K fitted in ln r_m to the jets with 0.027 to 0.0425; band: Re_m one standard deviation up and down.
 Symbols: main cut filled white, larger cuts by their ratio to r_m; diamonds, Basilisk C alone.
 """
 import sys
@@ -18,7 +18,7 @@ import shared as sh    # noqa: E402
 import style    # noqa: E402
 from shared import oh_colour, ticks    # noqa: E402
 
-ALPHA = .607
+ALPHA = .606
 E = ALPHA / (2 * ALPHA - 1)
 W, H, LEFT, FOOT = 54., 61., 11.5, 24.
 RIGHT = style.WIDTH * 25.4 - W - 2.4

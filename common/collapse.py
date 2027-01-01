@@ -1,4 +1,4 @@
-"""Shared by Figs. 3 and 8: the colours of |tau|, their bar, and the limits of the panels."""
+"""Shared by Figs. 3 and C1: the colours of |tau|, their bar, and the limits of the panels."""
 from matplotlib import colormaps
 from matplotlib.cm import ScalarMappable
 from matplotlib.colors import LogNorm

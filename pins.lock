@@ -1,13 +1,15 @@
 # What the runs behind the figures were made with, and what draws the figures. "not recorded" and "inferred" mean what they say.
 # Which run used which entry: records.csv. tools/check.py compares this file with records.csv and with the sources it can reach.
+# The commits of bursting-bubble-hybrid and Bursting-Bubble named here hold the code, the recipes, the inputs and the commands. Later commits of 1 January 2027 changed README files only.
 
 [hybrid]
 repository = "https://github.com/comphy-lab/bursting-bubble-hybrid"
-commit = "851982809ec6a94e6cdfa4b155953764ad86d1cd"
+commit = "0dca11a9258ad38aec042ea86e02844fa48a433b"
 status = "public; Basilisk C and finite-element solvers, one tag for each version that was run; sha256 of every source file in its sources.csv"
 
 [hybrid.tags]
 "basilisk-approach" = "4cc2892842cf05e7ccbe8579c8b7bfd101493a15"
+"basilisk-approach-v2" = "9c6d47578a615895b43fa3c9821917609566035e"
 "basilisk-first-stage-v1" = "b4c7150532fbe476b04061c37af79109a89ab766"
 "basilisk-first-stage-v2" = "8b46371d503be80d8358b4fe2d6e83ead1484b6b"
 "basilisk-oh0.030-5cells" = "8b4d5f63b934633b8bc35874a5821e480aa70b3f"
@@ -19,6 +21,7 @@ status = "public; Basilisk C and finite-element solvers, one tag for each versio
 "gasfree-tension-v3" = "1e26dffa5740ac1b5ba2f0217dc1739669ca5f15"
 "gasfree-tension-v4" = "f6e19eadf25954577627bd8c43cb719f9ac93123"
 "hybrid-25058b9" = "5290c6ec5e80e8babc9e8e3867ffaf72a06f6673"
+"hybrid-26d54b5" = "a98685924665534893e7b5ee9cf226148c3bbba6"
 "hybrid-2baef1b" = "abf54d602db715f1668426b91ec961d3f7453cb9"
 "hybrid-397d214" = "1179a5a1a48c5f2c113de2a419080cfef221968e"
 "hybrid-746290b" = "98497979a6d087ea1b8679b7aa130ac2489390ab"
@@ -31,32 +34,49 @@ status = "public; Basilisk C and finite-element solvers, one tag for each versio
 "twofluid-tension-v4" = "44191b92a492e09792496594a5e9321652550e71"
 "twofluid-tension-v5" = "b50b4c316a241d2a00100e85cd3119993f11189e"
 
+[hybrid.commits]
+# Commits of its branch main that ran
+"5a67a0854d97a47a18f2a4f2690f779efc0fdc84" = "main; jets with gas and changed surface tension of Figs. 5 and D3; the jet with 20 cells and cut 4.92e-4 (Figs. 5, 6, B1, D3; Table B1) from r_j 0.0014 on"
+
+[hybrid.stages]
+# The two Basilisk C programs of every collapse in runs/collapses
+first = "basilisk-first-stage-v2"
+second = "basilisk-approach-v2"
+
+[hybrid.notes]
+"basilisk-approach" = "ran behind no figure: the second stages that ran limit the viscous sweeps per step to 8. That is basilisk-approach-v2"
+"basilisk-first-stage-v1" = "behind no figure"
+"hybrid-dd2ab10, hybrid-2baef1b, hybrid-26d54b5, twofluid-tension-v1 to -v3 and -v5" = "behind no figure; they made the jets of Figs. 5 and D3 in earlier drafts"
+
 [bursting-bubble]
 repository = "https://github.com/comphy-lab/Bursting-Bubble"
-file = "simulationCases/burstingBubble-drillResolution.c"
-status = "public, GPL-3.0"
+folder = "papers/basilisk-drivers"
+commit = "9be29ea63d50715f15c1a2eae331e60786830879"
+status = "public, GPL-3.0; its README says which header, release and compiler each run had"
+
+[bursting-bubble.files]
+# sha256 of each driver in that folder. Its comments were reworded; the code is that of the file that ran.
+"driver-1.c" = "2eb045a608dad16b87adc2209342a966bf067368e65f61d0535ed5f074cdb858"
+"driver-2.c" = "6b0e27b97bb7c539cc7b540e5e2793c1806583238f2a8006f5e71a3426893944"
+"driver-3.c" = "c0576d6f6631b693583e511a36dfc28594760aacd51d232590cce42aa4577b1f"
+"driver-4.c" = "419c462d1ad035b78fef58c72e9f732a56156b9ad8e87c94622046ea3b689411"
+"driver-5.c" = "fb5dfad51c515056b44fb4da35e4a8c44ece02ea4041ed80920fdd9e8f611512"
+"continued-1/wide.c" = "2f7662cd8c3db73e4f8fb663a4e493ed92e33d6cabcb5e3748d5a5d7d7cae9c1"
+"continued-2/wide.c" = "38ffa6ff29de59eb0de6e1e38f3f880f18325e531918849212c8714b00c8d2f5"
+
+[bursting-bubble.as-run]
+# sha256 of the files that ran. driver-3.c is also under the tag basilisk-oh0.030-5cells of the hybrid repository.
+"driver-1.c" = "9b105c7e3e3f14bd76ffc0aea8c233813624f8cac6643e43c5a979eced5ac574"
+"driver-2.c" = "3605924ed3fb7097eece0e186021fe13d97dbcf695915dc0d7dd6e72ff0c5d80"
+"driver-3.c" = "19dfef6a28175a7f154237f4dfd5725377c1417b05f20412e34e562347d748d6"
+"driver-4.c" = "ea2ac72e823b633c52432d6308bb54070df222552889fb019969e8e9b4394b57"
+"driver-5.c" = "5741b47391859540127139011dc003d11d070b68591fad8507b026ed119ceff8"
+"continued-1/wide.c" = "b6d6abba4df20f3faa225442c08e5a8b4c95eb24e00b38652a13ffbaf053b952"
+"continued-2/wide.c" = "c1a6899fa138de215c711fb9a74cdc26ad01dd0abf16c06a2f29eaf74ab1c5fe"
 
 [bursting-bubble.commits]
-"e35ebdc3c0f8dfc60d45a96eae426b38b75f22b1" = "sha256:2ebb137102b81de6f2622489bc367c4056b728e43517f9f523fd7fb167b18daa; on the branch main"
-"606c2ac37fbe9dffa4a1798dd8fdf8dac43153bb" = "sha256:9b105c7e3e3f14bd76ffc0aea8c233813624f8cac6643e43c5a979eced5ac574; on the branch papers/singular-jets-r1"
-
-[drivers]
-# Versions of the same file that ran but are in no commit of Bursting-Bubble.
-"sha256:19dfef6a28175a7f154237f4dfd5725377c1417b05f20412e34e562347d748d6" = "Oh 0.030, 5 cells, levels 16 and 18, and Oh 0.020, 5 cells; the same code is under the tag basilisk-oh0.030-5cells of the hybrid repository"
-"sha256:ea2ac72e823b633c52432d6308bb54070df222552889fb019969e8e9b4394b57" = "Oh 0.025, 0.027, 0.028, 0.035, 0.040, 0.045 and 0.050, level 15; not in a repository"
-"sha256:5741b47391859540127139011dc003d11d070b68591fad8507b026ed119ceff8" = "Oh 0.040, level 16; not in a repository"
-"sha256:3605924ed3fb7097eece0e186021fe13d97dbcf695915dc0d7dd6e72ff0c5d80" = "Oh 0.020, 20 and 40 cells; not in a repository"
-# The program of the runs carried on at level 12 or 13, made from the driver sha256:ea2ac72e823b. Its header jetbase.h: sha256 e8d81a55067c0b3b590bdce249e097cbc56e10c3d4366b369c615bcf35b245d0 and 74c5ddde0045be60129fed4971c706c4afa828375d10fc7de291daa29f8a143f.
-"sha256:b6d6abba4df20f3faa225442c08e5a8b4c95eb24e00b38652a13ffbaf053b952" = "carried on at level 12 or 13, Oh 0.025, 0.030 and 0.035; not in a repository"
-"sha256:c1a6899fa138de215c711fb9a74cdc26ad01dd0abf16c06a2f29eaf74ab1c5fe" = "carried on at level 13, then 12, Oh 0.040: the same with more output; not in a repository"
-
-[driver-names]
-# Names under which these files, with other comments and the same code, are prepared for publication; not public yet. sha256 of the file as run.
-"driver-1" = "sha256:9b105c7e3e3f14bd76ffc0aea8c233813624f8cac6643e43c5a979eced5ac574"
-"driver-2" = "sha256:3605924ed3fb7097eece0e186021fe13d97dbcf695915dc0d7dd6e72ff0c5d80"
-"driver-3" = "sha256:19dfef6a28175a7f154237f4dfd5725377c1417b05f20412e34e562347d748d6"
-"driver-4" = "sha256:ea2ac72e823b633c52432d6308bb54070df222552889fb019969e8e9b4394b57"
-"driver-5" = "sha256:5741b47391859540127139011dc003d11d070b68591fad8507b026ed119ceff8"
+# The driver of oh0.030-a is simulationCases/burstingBubble-drillResolution.c of this commit, on the branch main
+"e35ebdc3c0f8dfc60d45a96eae426b38b75f22b1" = "2ebb137102b81de6f2622489bc367c4056b728e43517f9f523fd7fb167b18daa"
 
 [pyoomph]
 repository = "https://github.com/comphy-lab/pyoomph"
@@ -76,25 +96,34 @@ commit = "397d2143cea519e210474cf976b3227147efaf3c"
 needed_by = "finite-element runs that start from a Basilisk C state; one function, now in fem/nodeshift.py of the hybrid repository"
 status = "public, GPL-3.0; this commit is not published (main was 9311b14 on 31 December 2026)"
 
-[basilisk]
-version = "v2026-05-21"
-commit = "not recorded"
-compiler = "qcc with CC99='mpicc -std=gnu99', OpenMPI 4.1.6"
-flags = "-D_DEFAULT_SOURCE=1 -D_MPI=1 -O2 -disable-dimensions -Isrc-local (second stage also -Wall)"
-used_by = "the tags basilisk-first-stage-v1, basilisk-first-stage-v2 and basilisk-approach; the runs carried on at level 12 or 13 (version recorded at Oh 0.040, inferred at 0.025, 0.030 and 0.035)"
-status = "public, GPL"
+# Basilisk C: https://github.com/comphy-lab/basilisk-C, GPL. The solver sources of v2026-05-21 and v2026-07-20 are the same; qcc differs.
+# "proved": the program of the run was built again from this release, compiler and source, and came out equal function by function.
 
-[basilisk-older-runs]
-version = "not recorded"
-version_named_in_scripts = "v2026-01-13; which copy was installed is not recorded"
-commit = "not recorded"
+[basilisk.older-runs]
+used_by = "all runs of papers/basilisk-drivers that start at t = 0"
+version = "v2026-07-20"
 compiler = "qcc with GCC 13.3.0"
-flags = "-O2 -Wall -disable-dimensions -fopenmp -I../../src-local"
+flags = "-O2 -Wall -disable-dimensions -fopenmp"
+evidence = "proved for all 19 runs; their job script names v2026-01-13, which is wrong"
+params_h = "the version of each run is in papers/basilisk-drivers/README.md"
 started = "at t = 0 in one process with OpenMP, 24 to 96 threads, no MPI; restarts in records.csv"
-params_h = "sha256:7a5b48acfcd5c2ce66c7370cde956a05508618721dd67d3c91867622dd12f1ca, the last one of these runs; same parameters and defaults as in commit 9534af4c8f3b1edaf84971ecf67c7a86ba0856bc of Bursting-Bubble (branch papers/singular-jets-r1); which version each run had is not recorded"
-used_by = "all other Basilisk C runs"
-status = "public, GPL"
 
+[basilisk.carried-on]
+used_by = "the runs carried on at level 12 or 13"
+version = "v2026-05-21"
+compiler = "GCC 11.2.0"
+evidence = "probable: installed for other runs in the same place, where it is proved"
+
+[basilisk.hybrid-collapses]
+used_by = "first and second stage of the hybrid collapses, and the second stages from a neck of 0.023"
+version = "v2026-05-21; v2026-07-20 at Oh 0.030 with 15 cells and at Oh 0.028"
+compiler = "qcc with CC99='mpicc -std=gnu99'; GCC 11.2.0, and for v2026-07-20 GCC 15.2.0 and 13.3.0; OpenMPI 4.1.6"
+flags = "-D_DEFAULT_SOURCE=1 -D_MPI=1 -O2 -disable-dimensions -Isrc-local (second stage also -Wall)"
+evidence = "proved, except the first stages with v2026-05-21: as written down when they ran"
+
+# Ten jets wrote no versions of their own. jet-0.045-10-6e-05 of the hybrid repository: tag and pyoomph recorded in the log and script of the jobs,
+# the commit of singular-jets-gravity inferred, compiler not known. nogas-sigma0.125, 0.1768, 0.3536, 0.7071, 1.414, 2.828, 5.657, nogas-sigma0-surfaces and nogas-sigma1-surfaces: options recorded; tag, pyoomph,
+# singular-jets-gravity and GCC 13.2 inferred. For all ten the packages below are inferred.
 [python-of-the-runs]
 python = "3.13.14"
 numpy = "2.5.4"

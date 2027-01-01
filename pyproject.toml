@@ -1,7 +1,7 @@
 [project]
 name = "singular-bursting-bubbles-paper-figures"
 version = "0.1.0"
-description = "Figures and Table 1 of the paper on singular Worthington jets"
+description = "Figures and Tables A1, B1 and D1 of the paper on singular Worthington jets"
 requires-python = ">=3.13"
 dependencies = ["matplotlib==3.11.2", "numpy==2.6.0", "scipy==1.18.1"]
 
