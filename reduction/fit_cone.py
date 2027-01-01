@@ -1,4 +1,4 @@
-"""Cone fitted to the cavity wall in saved interfaces: the rows of table1-cone-angle/data/cone-fits.csv.
+"""Cone fitted to the cavity wall in saved interfaces: one row per interface.
 
 Usage: python fit_cone.py OH CLOSURE_TIME FOOT_HEIGHT FACETS_TIME.txt ...      each file name ends in _<time>.txt
 FOOT_HEIGHT: height of the foot of the jet at closure; a trapped bubble below it is left out. The cone has a free apex and makes the largest relative radial miss as small as possible (common/cone.py).

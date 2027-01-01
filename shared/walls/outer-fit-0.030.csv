@@ -1,0 +1,4 @@
+# Straight line r = m z + c fitted to the outer wall at closure, Oh 0.030, and its apex and semiangle; two ways to weight the points. Lengths in bubble radii R, times in (rho R^3/sigma)^(1/2).
+points_used,m,c,z_apex,beta_deg
+equal steps,0.78044,1.24652,-1.59720,37.97
+nodes,0.78033,1.24641,-1.59729,37.97

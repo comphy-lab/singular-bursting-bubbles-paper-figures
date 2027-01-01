@@ -1,7 +1,7 @@
 """Reads the leaves of a Basilisk C dump of an axisymmetric two-phase run and samples them on square pixels: the input of fig02-phenomenology/snapshot.py.
 
 Usage: python dump.py DUMP FACETS.txt Z_MIN Z_MAX R_MAX PIXEL FIELD.npz
-The first direction of the run is z, the second r. Velocity is not a number in pixels with less than half liquid.
+The first direction of the run is z, the second r. The velocity is that of liquid and gas, as drawn in Fig. 2.
 """
 import struct
 import sys
@@ -72,5 +72,4 @@ if __name__ == "__main__":
     z0, z1, r1, dx = map(float, numbers)
     box = z0, z1, 0., r1
     z, r, f, uz, ur = sample(leaves(path, box)[1], box, dx)
-    gas = f < .5
-    np.savez_compressed(target, z=z, r=r, uz=np.where(gas, np.nan, uz), ur=np.where(gas, np.nan, ur), seg=facets.segments(surface))
+    np.savez_compressed(target, z=z, r=r, uz=uz, ur=ur, seg=facets.segments(surface))

@@ -1,0 +1,6 @@
+quantity,r_j,sigma/sigma_0=0,sigma/sigma_0=1,sigma/sigma_0=8
+alpha,0.0015 to 0.025,0.63,0.63,0.66
+square of the speed over that with sigma_0,0.01,0.94,1.00,1.55
+square of the speed over that with sigma_0,0.03,0.94,1.00,1.76
+r_j (dr_j/dt)^2,0.01,5.0,5.3,8.3
+r_j (dr_j/dt)^2,0.03,3.8,4.0,7.0

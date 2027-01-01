@@ -1,7 +1,7 @@
 """One frame of Fig. 2 as a PDF: speed (blue), streamlines (grey) and interface (orange), mirrored about the axis.
 
 Usage: python snapshot.py FIELD.npz wide|close OUTPUT.pdf
-FIELD.npz holds a frame sampled on square pixels: z, r (centres), uz, ur (rows along z, not a number in the gas) and seg, the interface as segments of (z, r) ends.
+FIELD.npz holds a frame sampled on square pixels: z, r (centres), uz, ur (rows along z) and seg, the interface as segments of (z, r) ends.
 These files (0.5 MB per frame) are not in this repository; the PDFs in snapshots/ are.
 """
 import sys

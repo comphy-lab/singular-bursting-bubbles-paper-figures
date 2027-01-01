@@ -1,8 +1,8 @@
-"""Angle between the liquid velocity and the normal to the cavity wall in one frame: fig11-wall-flow/data/angle-basilisk.csv.
+"""Angle between the liquid velocity and the normal to the cavity wall in one frame: figA3-wall-flow/data/angle-basilisk.csv.
 
 Usage: python wall_angle.py OH DUMP FACETS.txt CLOSURE_HEIGHT APEX_HEIGHT
 The velocity is linear between the centres of liquid cells and read 1.5, 2.5 and 4 cells inside the liquid; a straight line through the three values gives it at the wall.
-APEX_HEIGHT: apex of the cone in this frame (apex_first_jet of shared/cone-angles.csv). Positive: away from the axis.
+APEX_HEIGHT: apex of the cone in this frame (from fit_cone.py). Positive: away from the axis.
 """
 import sys
 

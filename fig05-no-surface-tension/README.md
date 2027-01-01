@@ -2,15 +2,13 @@
 
 Jets with gas at Oh 0.030 whose surface tension was changed at the cut of the neck: (a) interfaces, (b) Re_j^2 against La_j, (c) squared speed ratio against sigma/sigma_0.
 
-**Data.** `data/interfaces.csv`; `shared/surface-tension/with-gas/`, one file per jet, listed in `data/runs.csv`. Drawn by `common/tension_figure.py`, as Fig. 15.
+**Data.** `data/interfaces.csv`; `shared/surface-tension/with-gas/`, one file per jet, listed in `data/runs.csv`. The rows with `valid` = 0 lie too close to the cut and are not drawn. Drawn by `common/tension_figure.py`, as Fig. D2.
 
-**Runs.** Recipe D of `runs/README.md`: one neck from one collapse, cut at 5e-4, 14 values of sigma. Two more jets, with sigma_0 and with zero, are cut at 1.5e-4.
+**Runs.** Recipe D of `runs/README.md`: one collapse with 20 cells, the neck cut at 4.92e-4 (the key says 5e-4), 14 values of sigma. Two more jets, with sigma_0 and with zero, are cut at 1.83e-4.
 
-**From run to data.** `reduction/jet_rows.py` for r_j, v_j, tau, with `--at` for a value at a given r_j; `reduction/surface_at.py` for the interfaces. The step that leaves out nodes on nearly straight lines is missing.
+**From run to data.** `reduction/tension_set.py`, one command for all files.
 
-**The jet with zero surface tension**
+**To know**
 
-- The rows up to r_j = 0.0121 come from the first run, which ended there for want of memory. A repeat gives the same rows.
-- The point at r_j = 0.02 (v_j = 71.60) is a value of the repeat, from a fit to its rows round this r_j. Inferred: the source file names no run, the numbers agree.
-- The point at r_j = 0.03 (v_j = 52.35) comes in the same way from a third run, without the capillary limit of the time step. The repeat, which has the limit, gives 52.39, 0.08 % more.
-- In (a), the interfaces with zero surface tension at r_j = 0.02 and 0.03 come from the jet cut at 1.5e-4, those with sigma_0 beside them from the jet cut at 5e-4.
+- The jet with zero surface tension was stopped by decision just after r_j = 0.03, at 0.0301. The others go on to 0.035. Its row at r_j = 0.03 lies between the two steps round it.
+- In (a), both interfaces at r_j = 0.001 are those stored next to it, at r_j = 0.00102 (with sigma_0) and 0.00101 (zero). The others are within 0.1 % of their r_j.

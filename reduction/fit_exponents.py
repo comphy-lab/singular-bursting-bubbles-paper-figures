@@ -3,7 +3,7 @@
 Usage: python fit_exponents.py
 alpha = 2/(3 - s), s the slope of ln We_j over ln r_j; every interval of rows with r_j <= 0.025 that spans a factor of two or more. Printed: median, smallest, largest.
 Hybrid jets: from 1.5e-3 r_m(Oh)/r_m(0.030) on, with at most 40 rows per decade. At Oh 0.045 from r_j = 7.34e-3 on, the first point of Basilisk C at this Oh: the rule would start at 9.5e-3 and give 0.615 (0.612 to 0.618).
-The jets at Oh 0.020, 0.027 and 0.045 are read from shared/hybrid-jets/oh*-every-row.csv.
+The jets at Oh 0.020, 0.027 and 0.045 are read from shared/hybrid-jets/oh*-every-row.csv. At Oh 0.028: the rows that jet had on 1 January 2027.
 """
 import sys
 from pathlib import Path
@@ -16,6 +16,8 @@ import shared as sh    # noqa: E402
 
 drawn = {(r["method"], float(r["Oh"])): r for r in sh.rows(ROOT / "fig04-exponents/data/fitted-exponents.csv")}
 r_m = {oh: m[0][2] for oh, m in sh.maxima().items()}
+jet = sh.hybrid_jet(.028)
+r_m[.028] = jet[jet[:, 1].argmax(), 0]                 # not in maxima.csv while the jet runs
 
 
 def thin(a, per_decade=40):
@@ -39,6 +41,6 @@ def show(method, oh, alpha):
 
 
 print("method,Oh,alpha,alpha_lo,alpha_hi,drawn,drawn_lo,drawn_hi")
-for oh in (.020, .025, .027, .030, .035, .040, .045):
+for oh in (.020, .025, .027, .028, .030, .035, .040, .045):
     show("hybrid", oh, sh.intervals(*hybrid(oh).T)[:, 2])
 show("Basilisk C", .030, np.concatenate([sh.intervals(*a.T)[:, 2] for a in sh.basilisk_jets().values()]))

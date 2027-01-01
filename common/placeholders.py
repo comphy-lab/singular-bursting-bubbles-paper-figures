@@ -1,4 +1,4 @@
-"""One switch for everything in Figs. 4, 12 and 13 that is not data. SHOW = False removes all of it.
+"""One switch for everything in Fig. E1 that is not data. SHOW = False removes all of it.
 
 Placeholders are light grey, dashed or open, and carry the word PLACEHOLDER in the panel. They are no results.
 """

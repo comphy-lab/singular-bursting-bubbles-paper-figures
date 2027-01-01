@@ -8,4 +8,4 @@ Bursting at Oh 0.025, 0.030 and 0.035: the whole cavity, and the passage through
 
 **From run to data.** `reduction/dump.py` gives the field of a saved state, `snapshot.py` its PDF.
 
-The program of these continued runs is known by its sha256 and is in no repository.
+The program of these continued runs is `papers/basilisk-drivers/continued-1` of Bursting-Bubble; the README there gives the start and the whole command, and that of the repeated frame.

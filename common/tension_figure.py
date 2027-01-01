@@ -1,4 +1,4 @@
-"""Figs. 5 and 15: jets whose surface tension sigma was changed at the cut of the neck, at Oh 0.030.
+"""Figs. 5 and D2: jets whose surface tension sigma was changed at the cut of the neck, at Oh 0.030.
 
 (a) Interfaces with sigma_0 and without surface tension at equal r_j, each from its own jet base, cropped at one height in r_j.
 (b) Re_j^2 against La_j, with the surface tension of the run itself. Line: all rows of the run with sigma_0. Symbols: the stored row nearest to each r_j. Dotted: constant We_j.
@@ -115,7 +115,7 @@ def balance(ax, data, smaller, cover, up):
         for sigma, run in smaller.items():
             ring(ax, mark, sigma, laplace(mark, sigma), at_radius(run, mark, re_squared(run)))
     x = min(.768 * up / slope, .66 * right)
-    along(ax, x, x * slope, "capillary balance,\nslope $We_j$", slope * (H / up) / (W / right), True, style.GREY)
+    along(ax, x, x * slope, "inertio-capillary\nbalance, slope $We_j$", slope * (H / up) / (W / right), True, style.GREY)
     end = data[0] if reached(data[0], last, cover) else on
     ax.text(.025 * right, at_radius(end, last, re_squared(end)) + .08 * up, "no surface\ntension", color=NO_TENSION, ha="left", va="bottom")
     ax.set(xlim=(0, right), ylim=(0, up), xlabel=r"$La_j=(\sigma/\sigma_0)\,r_j/Oh^2$", ylabel="$Re_j^2/10^3$")
@@ -173,7 +173,7 @@ def ratios(fig, foot, data, smaller, cover):
         for r in LOOKS:
             ring(left, r, 0, 0, (at_radius(smaller[0], r) / at_radius(smaller[1], r)) ** 2, True)
     x = LOW * (HIGH / LOW) ** .216
-    along(main, x, x, "capillary balance", 1, False, style.GREY)
+    along(main, x, x, "inertio-capillary balance", 1, False, style.GREY)
     page = style.Key(fig, RIGHT, foot, W, H).ax
     for edge in (0, H):
         slashes(page, ZERO, edge, True)
